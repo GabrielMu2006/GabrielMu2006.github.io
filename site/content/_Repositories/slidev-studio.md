@@ -8,7 +8,7 @@ status: "Released"
 link: "https://github.com/GabrielMu2006/slidev-studio"
 ---
 
-Slidev Studio 是给 Coding Agent 用的 Slidev 创作插件：分发单位是一个插件，里面包含两项 skill、本地工具和八套风格预设。`slidev` 负责 Slidev 创作、模板选择、交互与导出；`slidev-template-import` 负责从 PPT 提炼完整布局模板、验证、入库与复用。仓库里不存在名为 `slidev-studio` 的单项 skill。当前版本 `v0.4.0`。
+Slidev Studio 是给 Coding Agent 用的 Slidev 创作插件：分发单位是一个插件，里面包含两项 skill、本地工具和八套风格预设。`slidev` 负责 Slidev 创作、模板选择、交互与导出；`slidev-template-import` 负责从 PPT 提炼完整布局模板、验证、入库与复用。仓库里不存在名为 `slidev-studio` 的单项 skill。当前版本 `v0.5.0`（2026-12-02）。
 
 ## 八套预设
 
@@ -27,10 +27,18 @@ Slidev Studio 是给 Coding Agent 用的 Slidev 创作插件：分发单位是�
 
 从 PPT 提炼的完整布局模板包走独立模板库，数量不限，与这八套风格预设分开管理。
 
+## 当前版本
+
+[v0.5.0](https://github.com/GabrielMu2006/slidev-studio/releases/tag/v0.5.0) 在 2026-12-02 发布，对比范围是 [v0.4.0...v0.5.0](https://github.com/GabrielMu2006/slidev-studio/compare/v0.4.0...v0.5.0)。发布说明只有这条对比链接。版本号写在 `VERSION`、`package.json`、各宿主清单和市场条目里，由 `scripts/release.py sync` 一起更新。
+
+Qoder CN（桌面、IDE、CLI）使用原生插件路线。清单是 `plugins/slidev-studio/.qoder-plugin/plugin.json`，`displayName` 为 Slidev Studio，两项 skill 为 `./skills/slidev` 与 `./skills/slidev-template-import`。Release 附带 [slidev-studio-qodercn-0.5.0.zip](https://github.com/GabrielMu2006/slidev-studio/releases/download/v0.5.0/slidev-studio-qodercn-0.5.0.zip)，ZIP 根目录有 `.qoder-plugin/plugin.json` 和 `skills/`。桌面端从「扩展 → 插件 → 添加插件 → 导入插件」导入；IDE 从「设置 → 插件 → 自定义 → 导入」。CLI 在市场里还没有 `slidev-local` 时，先 `qodercn plugin marketplace add GabrielMu2006/slidev-studio`，再 `qodercn plugin install slidev-studio@slidev-local`。已经从市场安装的，先 `qodercn plugin marketplace update slidev-local`，再在同一作用域执行 `qodercn plugin update slidev-studio@slidev-local`。本地 ZIP 安装则重新导入新包。
+
+`docs/COMPATIBILITY.md` 记录的 Qoder CN 验证是：严格校验器通过，隔离环境中的 Qoder CLI CN 1.1.78 安装成功，macOS 上两项 skill 均可发现且来源为该插件。桌面和 IDE 的导入步骤按官方文档。Windows 10/11 x64 可以在 Qoder CN 中导入这份 ZIP；Qoder CLI CN 的官方安装说明目前把 Windows ARM64 列为不支持。Windows CI 会检查发行包、Python 辅助脚本，以及用青蓝课堂生成的演示的 HTML 构建和 PDF 导出（`.github/workflows/ci.yml`、`tests/test_distribution.py`）。
+
 ## 安装形态与验收
 
 - **原生插件安装**会在宿主的插件管理器中登记 `slidev-studio`，由宿主管理启停与更新，再加载两项 skill；把两个文件夹复制到 skills 目录属于 **skills 兼容安装**，内容可用但没有完成原生插件注册。
-- README 给出各宿主的专用路线：Claude Code、ZCode、DeepSeek Harness、Codex 优先原生插件；其他 agent 要先确认其实际插件格式，用户要求插件时不默默降级为兼容安装。
+- README 给出各宿主的专用路线：Claude Code、ZCode、DeepSeek Harness、Codex、Qoder CN 使用原生插件；其他 agent 要先确认其实际插件格式，仅支持 skills 时说明差异，并按用户已有授权选择兼容方式。
 - **验证分三层**：A 插件已注册、启用且版本正确；B 两项 skill 可发现且来源为该插件；C 已安装副本的工具可运行并返回八套预设。仓库自带的 `verify_install.py` 只能证明文件与工具，不能单独证明 A。
 
 ## 环境与版本
